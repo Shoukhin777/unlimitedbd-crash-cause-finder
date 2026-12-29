@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-crash-cause-finder",
+  "title": "Crash Cause Finder",
+  "summary": "Find out whether a Linux computer crashed or lost power, by comparing the system journal with the disks' own power counters.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py --file example.json",
+    "inputs": "systemd journal and smartd attribute logs, or a saved report",
+    "outputs": "A verdict for each unexpected restart",
+    "limitations": "Needs a journal that is kept across restarts and SATA disks with the smartd attribute log. NVMe disks are not read. A hard press of the power button also looks like lost power."
+  },
+  "source_files": [
+    "core.py",
+    "example.json",
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "linux",
+    "troubleshooting",
+    "systemd",
+    "smartmontools",
+    "crash-analysis",
+    "hardware",
+    "homelab",
+    "python",
+    "open-source",
+    "unlimitedbd-labs"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  }
+}

@@ -1,0 +1,12 @@
+# Crash Cause Finder
+
+> Find out whether a Linux computer crashed or lost power, by comparing the system journal with the disks' own power counters.
+
+- README.md: purpose, setup and limits
+- core.py
+- example.json
+- test_tool.py
+- tool.py
+
+Limits: Needs a journal that is kept across restarts and SATA disks with the smartd attribute log. NVMe disks are not read. A hard press of the power button also looks like lost power.
+What it touches: It only reads logs.
